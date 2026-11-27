@@ -34,7 +34,7 @@ function placeCanvas() {
 function fixFilter () {
     if (!canvasThing) return;
     var g = Settings.glow / 100;
-    canvasThing.style.filter = "blur(" + Settings.blur + "px) saturate(1.4)brightness(" + g + ")";
+    canvasThing.style.filter = "blur(" + Settings.blur + "px) saturate(1.4) brightness(" + g + ")";
 }
 
 function getVideo() {

@@ -1,0 +1,33 @@
+#glasscanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    pointer-events: none;
+    z-index: -1;
+    transform: scale(1.3);
+}
+
+html.Glassy,
+html.Glassy body,
+html.Glassy ytd-app,
+html.Glassy ytd-page-manager,
+html.Glassy ytd-watch-flexy,
+html.Glassy #content,
+html.Glassy #page-manager,
+html.Glassy #player-full-bleed-container,
+html.Glassy #player-theater-container{
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+html.Glassy #movie_player:not(.ytp-fullscreen) {
+    background: transparent !important;
+}
+
+html.Glassy #cinematics,
+html.Glassy #cinematics-container {
+    display: none !important;
+}
