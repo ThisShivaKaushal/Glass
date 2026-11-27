@@ -1,12 +1,22 @@
 {
     "manifest_version": 3,
     "name": "Glass",
-    "version": "1.0",
+    "version": "1.1",
     "description": "Fills the whole youtube screen with a blurred glow of the videos, whihc feels like you're watching in cinema.",
     "permissions": ["storage"],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
     "action": {
         "default_popup": "glass.html",
-        "default_title": "Glass"
+        "default_title": "Glass",
+        "default_icon": {
+            "16": "icon16.png",
+            "48": "icon48.png",
+            "128": "icon128.png"
+        }
     },
     "content_scripts": [
         {
