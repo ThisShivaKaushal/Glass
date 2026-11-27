@@ -1,74 +1,64 @@
-### Hi! Welcome to your VS Code Space!
+# Glass
 
-You can use this just like VS Code on your own computer. Your space is a full Linux machine (Ubuntu) that's yours alone, and you have admin access, so you can install whatever you need with `sudo`.
+This is Glass, that gonna make your Youtube aesthetic, not just aesthetic, may be your friend ask, bro how this even possible, if they are not coder, or they may be stupid..
 
-#### Good to know
+# What does it do??
 
-- **Your space stops by itself after 3 hours.** Everything is saved when it stops: your files, the tools you install and your settings. Start it again from the dashboard and you're right back where you left off.
-- **Only one space can run at a time.** Stop this one before starting another.
-- **Previewing a website you're building:** run it, then open `/proxy/<port>/` on this space's address, for example `/proxy/3000/` for something running on port 3000.
+SO, it is basically a Browser extension tool, where it show the videos in blurred so that it looks aesthetic, as we know that youtube has a tons of blank spaces like at the downise of video, and many more places. So it gonna play the video in background and fill alll those balnks with cool blurred videos, so it feels you are wathcing in cinema. 
 
-#### Hackatime
+Screenshots: 
+![preview](./preview.png)
 
-If you added your Hackatime API key in Settings before creating this space, Hackatime is already set up and tracking your time, under this space's name. If you added it later, install the "WakaTime" extension and paste your key when it asks.
+# When to use
 
-#### Already installed
+When you are completely bored, or watching videos then use it, because it is one of the best tool that gonna make you happy, and you will also take feel of that video.
 
-##### General
-```
-git
-github-cli (gh)
-curl
-wget
-nano
-vim
-zip
-unzip
-jq
-tree
-tmux
-less
-ripgrep (rg)
-rsync
-```
+# Details
 
-##### Python
-```
-python3
-pip
-uv
-```
+This is made in two parts, and when both communicate with each other, it works. let me explain you.
 
-##### JavaScript
-```
-node
-npm
-pnpm
-bun
-```
+### Part 1
 
-##### Database
-```
-sqlite3
-```
+We have threee files ```glass.html``` ```glass.css``` ```glass.js```. This lead to small box that opens when you click the extension icon. The switch and sliders save their values with ```chrome.storage.local```. As we know that this is chrome built in storage for extension.
 
-#### Installing more
+### part 2
 
-Use `apt` for anything else. Some common ones:
+Here, we have two files ```extension.js``` and ```style.css```. Here, these are very important because they inject all the script into every youtube page so it works, means we can see the blured stuff.
 
-| What | Command |
-|---|---|
-| C/C++ compilers and `make` (many npm and pip packages need these) | `sudo apt install -y build-essential cmake pkg-config` |
-| Java | `sudo apt install -y openjdk-21-jdk` |
-| Go | `sudo apt install -y golang` |
-| Rust | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` |
-| PHP | `sudo apt install -y php-cli` |
-| Ruby | `sudo apt install -y ruby-full` |
-| Yarn | `npm install -g yarn` |
-| PostgreSQL, MySQL and Redis clients | `sudo apt install -y postgresql-client mysql-client redis-tools` |
-| ffmpeg and ImageMagick | `sudo apt install -y ffmpeg imagemagick` |
-| htop | `sudo apt install -y htop` |
+   ##### How it works
 
-Run `sudo apt update` first if a package isn't found.
+   1. It finds the video with ```document.querySelector("#movie_player video")```.
+   2. It makes a tiny 64x36 canvas, and every 100 ms it copies the current video frmae into it with ```drawimage```.
+   3. CSS stretches that canvas over the whole screen, behind the pages.
 
-If something you need won't install, or isn't working, ask in #spaces on Slack!
+# Issues
+
+Because it works by modifying youtube's ```style.css```, whenever youtube chamges it's class name or Ids, such as ```movie_player``` and ```ytd-app```. Then it might stop working.
+
+# How I get this Idea
+
+I was scrolling Instagram and suddenly, a Reel came, and in which the creator was telling 'How can you do in ur Youtube like me.' And, as you guys know, I'm coder, hahahhaahh.. so instead of using that one I decided to make my one. Yo, profit of knwoing codinggg.
+
+# How can you use it
+
+Here's step by step given:
+
+1. Open your powershell or Terminal.
+2. Type or paste ```git clone https://github.com/ThisShivaKaushal/glass```.
+3. After you get all the files.
+4. Open your chrome, and go on manage extension or ```chrome://extension```.
+5. Enable Developer Mode.
+6. You will get two options, Load unpacked and Load packed.
+7. Click on Load Unpacked and go to the your github clone file path.
+8. And that's it, the Glass extesnion is now on your computer.
+9. Open youtube, and paly videos, and enable it.
+10. If it not work, enable it and then refresh the page.
+
+# Tested
+
+It is basically tested on Chrome, and Brave browser, so it there is some issues if you open in any another browser. 
+
+# License
+
+This chrome extension is under MIT License.
+
