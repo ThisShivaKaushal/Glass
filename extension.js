@@ -8,11 +8,11 @@ var w = 64;
 var h = 36;
 
 function makeCanvas() {
-    canvasThing = document.createElement("canavs");
+    canvasThing = document.createElement("canvas");
     canvasThing.id = "glasscanvas";
     canvasThing.width = w;
     canvasThing.height = h;
-    Ctx = canvasThing.getContect("2d", {alpha: false});
+    Ctx = canvasThing.getContext("2d", {alpha: false});
     Ctx.imageSmoothingQuality = "medium";
     placeCanvas();
     fixFilter();
@@ -44,7 +44,7 @@ function getVideo() {
 function drawFrame() {
     var vid = getVideo();
     if (!Ctx || !vid) return false;
-    if (vid.readyState < 2 || vid.videowidth == 0) return false;
+    if (vid.readyState < 2 || vid.videoWidth == 0) return false;
     Ctx.drawImage(vid, 0, 0, w, h);
     return true;
 }
@@ -91,7 +91,7 @@ function start() {
 }
 
 function stop() {
-    cleanInterval(timer);
+    if (timer) clearInterval(timer);
     timer = null;
     hideGlow();
 }
@@ -105,3 +105,19 @@ function applySettings() {
     fixFilter();
 }
 
+document.addEventListener("seeked", function() { if (Showing) drawFrame();},true);
+document.addEventListener("loadeddata", function() { if (Showing) drawFrame();}, true);
+
+document.addEventListener("fullscreenchange", placeCanvas);
+
+chrome.storage.onChanged.addListener(function(changes) {
+    for (var key in changes) {
+        Settings[key] = changes[key].newValue;
+    }
+    applySettings();
+});
+
+chrome.storage.local.get({ on: true, blur: 40, glow: 80 }, function (data) {
+    Settings = data;
+    applySettings();
+})
