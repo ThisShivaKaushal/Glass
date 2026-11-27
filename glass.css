@@ -1,0 +1,24 @@
+body {
+    width: 220px;
+    padding: 12px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+}
+
+h3 {
+    margin: 0 0 14px 0;
+    font-size: 16px;
+}
+
+.Row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom:  12px;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 110px;
+}
