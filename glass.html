@@ -7,22 +7,39 @@
     <link rel="stylesheet" href="glass.css">
 </head>
 <body>
-    <h3>Glass</h3>
+    <div class="top">
+   
+    <img src="icon48.png" alt="icon" class="logo">
+    <div>
+         <h3>Glass</h3>
+    </div>
+    </div>
 
-    <label class="Row">
-        <span>Turn On</span>
-        <input type="checkbox" id="onbox">
-    </label>
+    <div class="card">
+        <label class="Row">
+          <span>Turn On</span>
+          <input type="checkbox" id="onbox">
+          <span class="Switch"></span>
+        </label>
+    </div>
 
-    <label class="Row">
-        <span>Blur</span>
+
+    <div class="card">
+        <div class="Row">
+           <span>Blur</span>
+           <b id="blurvalue">40</b>
+        </div>
         <input type="range" id="blurbox" min="10" max="80" value="40">
-    </label>
-    
-    <label class="Row">
-        <span>Glow</span>
+
+        <div class="Row">
+           <span>Glow</span>
+           <b id="glowvalue">80</b>
+        </div>
         <input type="range" id="Glowbox" min="30" max="120" value="80">
-    </label>
+    </div>
+
+        
+
 
     <script src="glass.js"></script>
 </body>
